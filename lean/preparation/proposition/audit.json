@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The connected singleton graph is covered. Connectedness and the vertex binder prevent an empty original graph from contributing an instance.",
+      "clause": "connected-graph-domain",
+      "conclusion": "Every finite simple connected graph falls within the scope of the asserted numerical upper bound.",
+      "definitions": "Fintype supplies a finite vertex set and SimpleGraph supplies symmetric, irreflexive adjacency. DecidableEq is available on every finite vertex set.",
+      "dependencies": "The domain uses Mathlib SimpleGraph and its native connectedness predicate with finite vertex data.",
+      "hypotheses": "Q.Connected is the global standing hypothesis of the paper in Section 2, and it is imposed on the original graph.",
+      "nonvacuity": "Both the one-vertex graph and the graph consisting of a single edge instantiate the connected finite graph hypothesis.",
+      "quantifiers": "The target universally binds a finite vertex type and a simple graph on it before choosing the deleted vertex.",
+      "scope_and_credit": "The graph convention is from Section 2, page 3, of the cited version by Tian, Dokyeesun and Klavžar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting the unique vertex of K1 changes the component count from one to zero and meets the displayed weak inequality.",
+      "clause": "non-cut-vertex",
+      "conclusion": "With two or more original vertices, the deletion remains connected. The singleton case includes the empty deletion.",
+      "definitions": "NonCut compares the number of components of the induced deletion with the number in the original graph using a weak inequality.",
+      "dependencies": "The test uses the target induced deletion and Mathlib connected components. Their cardinalities are finite because each component has a vertex representative.",
+      "hypotheses": "The original graph is connected and the chosen vertex satisfies the component count condition for a non-cut vertex.",
+      "nonvacuity": "Either endpoint of the single edge in K2 satisfies NonCut because the deletion leaves a connected singleton.",
+      "quantifiers": "For every vertex x of each connected original graph, the target assumes NonCut Q x before it asks for the bound.",
+      "scope_and_credit": "The non-cut hypothesis is stated in Conjecture 3.4 on page 8. The manuscript makes the component count convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In K1 the subtype has no inhabitants. The induced graph and its outer number still have their specified meanings.",
+      "clause": "induced-vertex-deletion",
+      "conclusion": "The graph passed to outerNumber on the left of the target is precisely the induced graph after removal of x.",
+      "definitions": "Q.induce on the subtype v ≠ x preserves the original adjacency exactly on the remaining vertices.",
+      "dependencies": "Mathlib SimpleGraph.induce restricts adjacency. Finiteness of the original vertex set implies finiteness of the subtype.",
+      "hypotheses": "The subtype selects vertices from the same original vertex set. The surrounding NonCut assumption governs admissibility.",
+      "nonvacuity": "Deleting either endpoint of K2 leaves its other vertex, so the construction also gives a nonempty induced graph.",
+      "quantifiers": "For the graph Q and chosen vertex x, the vertex type of the deleted graph contains every vertex v satisfying v ≠ x.",
+      "scope_and_credit": "The induced vertex deletion agrees with G[V(G) minus {x}] in Section 2, page 3, of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length-zero shortest path and a path of length one have no internal vertices. An absent path gives no witness to test for that pair.",
+      "clause": "outer-general-position",
+      "conclusion": "Each tested geodesic can meet the selected set only at its endpoints, which gives the outer general position property.",
+      "definitions": "A walk satisfying IsPath and length equal to Q.dist u v is a shortest path. Excluding w in S distinct from both endpoints from support excludes exactly the selected internal vertices.",
+      "dependencies": "The formal predicate uses Mathlib SimpleGraph.Walk, IsPath, length, support and native graph distance.",
+      "hypotheses": "Pairs with both endpoints in S and pairs with one endpoint in S are covered. The path constraint uses both simplicity and minimal length.",
+      "nonvacuity": "Singletons satisfy the condition. Selecting all three vertices of a three-vertex path fails because the middle vertex is internal to the endpoint geodesic.",
+      "quantifiers": "For each u in S and every vertex v, the predicate tests all shortest paths between them. Reversing an undirected path handles the case with only its second endpoint selected.",
+      "scope_and_credit": "The endpoint and all-shortest-path tests agree with the Z-positionable definition and outer case (iii) in Section 1, page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the empty graph the empty set is the only candidate and the maximum is zero. On K1 the singleton is feasible and the maximum is one.",
+      "clause": "finite-maximum",
+      "conclusion": "The resulting natural number is the paper’s outer general position number, for both the original and deleted graph.",
+      "definitions": "The filter retains exactly those finsets satisfying OuterPosition and Finset.sup of cardinality returns the largest size.",
+      "dependencies": "The maximum depends on the preceding predicate together with Mathlib finite finsets, their cardinality and finite supremum.",
+      "hypotheses": "Fintype and decidable equality enumerate finite vertex subsets. The filter applies the outer general position constraint to each subset.",
+      "nonvacuity": "The empty set always satisfies OuterPosition, so the family over which cardinalities are maximized is inhabited.",
+      "quantifiers": "The finite universe of finsets contains every vertex subset, so each possible outer general position set is tested.",
+      "scope_and_credit": "The paper defines the invariant as the largest cardinality of an outer general position set in Section 1, page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In K1 the neighbor set is empty and the degree addend is zero. In K2 either vertex contributes one.",
+      "clause": "original-vertex-degree",
+      "conclusion": "The entire contribution of the degree in the upper bound is the addend Q.degree x on its right-hand side.",
+      "definitions": "Mathlib Q.degree x is the cardinality of the neighbor set in Q, matching deg subscript G of x.",
+      "dependencies": "The term uses the native SimpleGraph degree and the finite neighbor set furnished by finiteness of the vertex type.",
+      "hypotheses": "The degree is defined using the original finite simple graph and its vertex x.",
+      "nonvacuity": "An endpoint of the single edge in K2 provides an admissible non-cut vertex of positive degree.",
+      "quantifiers": "The degree is evaluated for the same vertex x selected by the universal binder in the original graph Q.",
+      "scope_and_credit": "The degree counts neighbors as specified in Section 2, page 3, and is evaluated in G in Conjecture 3.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For K1 the inequality becomes 0 ≤ 1 + 0. The endpoint degree in K2 gives 1 ≤ 2 + 1.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The outer number after deletion is at most the original outer number plus the original degree of x. The target asserts this upper bound in the source direction.",
+      "definitions": "The two outerNumber terms use the same definition, on the induced deletion and on the original graph respectively.",
+      "dependencies": "The bound combines induced vertex deletion, non-cut admissibility, the outer position predicate, the finite maximum and the degree in Q.",
+      "hypotheses": "The target uses connectedness of the original graph and the non-cut hypothesis on x. Every such vertex is eligible, including non-simplicial ones.",
+      "nonvacuity": "Connected singleton and single-edge graphs each supply admissible instances, and the upstream finite witness also satisfies the graph and vertex hypotheses.",
+      "quantifiers": "The assertion is universal over finite simple connected graphs and all of their admissible non-cut vertices.",
+      "scope_and_credit": "Conjecture 3.4 is due to Tian, Dokyeesun and Klavžar. Proposition 3.5 gives their stronger simplicial case. The pinned TrureTuring result refutes the general conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd4ad99ab6986c5e047c4211e6e342dab5a8d3a87c823d1b385d35eb6e6d5234",
+  "repository": "lean4human/L4H-20261210-041348-8219-TianDokyeesunKlavzarOuterGeneralPositionVertexDeletion",
+  "reviewer_operation": "site-review-Bp2o50OkObFgu71q02aMWhurfJgShKcUmLtk3XSzq5M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 3.4 on page 8, the outer general position definition in Section 1 and the graph conventions in Section 2 account for the whole finite assertion. The audited clauses cover the graph and vertex quantifiers, the non-cut test, induced deletion, every geodesic with a selected endpoint, the maximum, the original degree and the direction of the bound. The explicit singleton convention gives the additional well-defined instance 0 ≤ 1 + 0. Theorem 3.3 gives a conditional lower bound, Proposition 3.5 proves a stronger simplicial case, and the question after Theorem 4.2 concerns edge deletion.",
+  "source_digest": "ad489de85852f944381776ed36f61ca8e4c1437d8b6329a893832b33d31afd64",
+  "target_id": "proposition"
+}
