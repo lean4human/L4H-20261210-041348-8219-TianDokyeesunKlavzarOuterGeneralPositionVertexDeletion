@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041348-8219-TianDokyeesunKlavzarOuterGeneralPositionVertexDeletion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(G\\) be any finite simple connected graph and \\(x\\) any non-cut vertex of \\(G\\). Must the outer general position numbers satisfy\n\n\\[\n\\operatorname{gp}_o(G-x)\\le \\operatorname{gp}_o(G)+\\deg_G(x).\n\\]",
+          "title": "Tian–Dokyeesun–Klavžar Conjecture 3.4 on outer general position under vertex deletion",
+          "value": "The conjecture asks whether the degree of a non-cut vertex controls how much deleting it can increase the outer general position number."
+        },
+        "zh": {
+          "statement": "设 \\(G\\) 是任意有限连通简单图，\\(x\\) 是 \\(G\\) 的任意非割点。外一般位置数是否必满足下式？\n\n\\[\n\\operatorname{gp}_o(G-x)\\le \\operatorname{gp}_o(G)+\\deg_G(x).\n\\]",
+          "title": "Tian–Dokyeesun–Klavžar 猜想 3.4：删点后的外一般位置数上界",
+          "value": "本题考察非割点的度数能否控制删除该点所导致的外一般位置数增量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jing Tian",
+          "Pakanun Dokyeesun",
+          "Sandi Klavžar"
+        ],
+        "locator": "arXiv:2510.01294v2, §3.2, Conjecture 3.4, printed and PDF p. 8.",
+        "path": "README.md",
+        "prior_credit": "Tian, Dokyeesun and Klavžar posed the general inequality in Conjecture 3.4 and proved a stronger bound for simplicial vertices in Proposition 3.5. TrureTuring contributors refuted the universal conjecture with a 19-vertex connected graph and a degree-two non-cut vertex. Its outer general position number is at most five, and after deletion it is at least eight.",
+        "revision": "946fbccb31d9cce4501b2c964d8ea6231a963808",
+        "sha256": "ad489de85852f944381776ed36f61ca8e4c1437d8b6329a893832b33d31afd64"
+      },
+      "state": "preparing",
+      "target_digest": "a44af9ecce60d24df3b5c11455709da3e5c088d9880736463df878fbea3d049e"
+    }
+  }
 }
