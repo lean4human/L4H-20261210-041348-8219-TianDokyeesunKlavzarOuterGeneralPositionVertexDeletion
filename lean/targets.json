@@ -24,6 +24,30 @@
           "value": "本题考察非割点的度数能否控制删除该点所导致的外一般位置数增量。"
         }
       },
+      "review": {
+        "boundary_cases": "The component-count convention includes the vertex of K1. Deleting it leaves the empty graph, whose outer number is zero, and the original singleton has degree zero and outer number one.",
+        "correspondence": {
+          "conclusion": "The post-deletion outer general position number is bounded above by the original outer general position number plus the degree in G.",
+          "correspondence": "OuterPosition tests every shortest path with a selected first endpoint. Path reversal gives either endpoint, the support test excludes selected internal vertices, and the supremum is the finite maximum.",
+          "definitions": "Section 1, page 2, supplies outer general position and its maximum size. Section 2, page 3, supplies the graph convention, induced deletion, distance and degree.",
+          "hypotheses": "G is finite, simple and connected. The vertex x ranges over all vertices that do not increase the number of connected components upon deletion.",
+          "reviewer": "site-review-Bp2o50OkObFgu71q02aMWhurfJgShKcUmLtk3XSzq5M",
+          "scope": "The target is the full finite Conjecture 3.4. Proposition 3.5 concerns the stronger bound for simplicial vertices, and the question following Theorem 4.2 concerns deletion of an edge.",
+          "source_statement": "Section 3.2, page 8, of arXiv:2510.01294v2 poses Conjecture 3.4 with the outer general position number of the induced deletion on the left of the upper bound."
+        },
+        "dependencies": "The target uses the frozen definitions and Mathlib graph primitives, with finite enumeration for the maximum. The cited TrureTuring result is used in the separate disproof.",
+        "domains": "Mathlib SimpleGraph on a finite vertex type represents finite simple undirected graphs. The induced graph uses the subtype of vertices unequal to x.",
+        "evidence": {
+          "audit_sha256": "71d8bf20ce24ee20b7d6e16f4c0559f8eaff797c5e95b517692a75c4b1b398d2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd4ad99ab6986c5e047c4211e6e342dab5a8d3a87c823d1b385d35eb6e6d5234"
+        },
+        "nonvacuity": "A connected graph consisting of a single edge gives two admissible vertices with degree one. The empty set is feasible for each outer maximum.",
+        "preparer": "site-publication-946fbccb31d9cce4501b2c964d8ea6231a963808",
+        "reviewer": "site-review-Bp2o50OkObFgu71q02aMWhurfJgShKcUmLtk3XSzq5M",
+        "source_sha256": "ad489de85852f944381776ed36f61ca8e4c1437d8b6329a893832b33d31afd64",
+        "target_digest": "a44af9ecce60d24df3b5c11455709da3e5c088d9880736463df878fbea3d049e"
+      },
       "source": {
         "authors": [
           "Jing Tian",
@@ -36,7 +60,7 @@
         "revision": "946fbccb31d9cce4501b2c964d8ea6231a963808",
         "sha256": "ad489de85852f944381776ed36f61ca8e4c1437d8b6329a893832b33d31afd64"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a44af9ecce60d24df3b5c11455709da3e5c088d9880736463df878fbea3d049e"
     }
   }
