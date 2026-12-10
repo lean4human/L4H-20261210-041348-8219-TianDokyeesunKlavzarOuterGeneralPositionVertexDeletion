@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(G\\) be any finite simple connected graph",
+      "id": "connected-graph-domain",
+      "lean_fragment": "  exact ∀ (V : Type) [Fintype V] [DecidableEq V] (Q : SimpleGraph V),\n    Q.Connected → ∀ x : V, TianDokyeesunKlavzarConjecture34.NonCut Q x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex is non-cut if its deletion does not increase the number of connected components. This includes the vertex of \\(K_1\\).",
+      "id": "non-cut-vertex",
+      "lean_fragment": "def TianDokyeesunKlavzarConjecture34.NonCut {V : Type} (Q : SimpleGraph V) (x : V) : Prop :=\n  Nat.card (TianDokyeesunKlavzarConjecture34.vertexDelete Q x).ConnectedComponent ≤\n    Nat.card Q.ConnectedComponent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph \\(G-x\\) is the induced graph on \\(V(G)\\setminus\\{x\\}\\)",
+      "id": "induced-vertex-deletion",
+      "lean_fragment": "def TianDokyeesunKlavzarConjecture34.vertexDelete {V : Type} (Q : SimpleGraph V) (x : V) :\n    SimpleGraph {v : V | v ≠ x} := Q.induce {v | v ≠ x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set \\(S\\subseteq V(G)\\) is in outer general position if, for every pair of vertices with at least one endpoint in \\(S\\), every shortest path between them has no internal vertex in \\(S\\).",
+      "id": "outer-general-position",
+      "lean_fragment": "def TianDokyeesunKlavzarConjecture34.OuterPosition {V : Type} (Q : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ u ∈ S, ∀ v, ∀ p : Q.Walk u v, p.IsPath → p.length = Q.dist u v →\n    ∀ w ∈ S, w ≠ u → w ≠ v → w ∉ p.support",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The outer general position number \\(\\operatorname{gp}_o(G)\\) is the largest cardinality of such a set.",
+      "id": "finite-maximum",
+      "lean_fragment": "noncomputable def TianDokyeesunKlavzarConjecture34.outerNumber {V : Type} [Fintype V] [DecidableEq V]\n    (Q : SimpleGraph V) : ℕ := by\n  classical\n  exact ((Finset.univ : Finset (Finset V)).filter\n    (TianDokyeesunKlavzarConjecture34.OuterPosition Q)).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\(\\deg_G(x)\\) counts the neighbors of \\(x\\) in \\(G\\).",
+      "id": "original-vertex-degree",
+      "lean_fragment": "        TianDokyeesunKlavzarConjecture34.outerNumber Q + Q.degree x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{gp}_o(G-x)\\le \\operatorname{gp}_o(G)+\\deg_G(x).",
+      "id": "universal-upper-bound",
+      "lean_fragment": "  exact ∀ (V : Type) [Fintype V] [DecidableEq V] (Q : SimpleGraph V),\n    Q.Connected → ∀ x : V, TianDokyeesunKlavzarConjecture34.NonCut Q x →\n      TianDokyeesunKlavzarConjecture34.outerNumber (TianDokyeesunKlavzarConjecture34.vertexDelete Q x) ≤\n        TianDokyeesunKlavzarConjecture34.outerNumber Q + Q.degree x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-946fbccb31d9cce4501b2c964d8ea6231a963808",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the full upper bound for finite simple connected graphs, using induced vertex deletion and the all-shortest-path condition.",
+      "credit": "Jing Tian, Pakanun Dokyeesun and Sandi Klavžar posed Conjecture 3.4 in the cited arXiv v2 paper. The pinned TrureTuring declaration supplies a formal refutation.",
+      "motivation": "The conjecture asks whether the degree of a non-cut vertex bounds the increase in the outer general position number caused by deleting it.",
+      "statement": "Let \\(G\\) be any finite simple connected graph and \\(x\\) any non-cut vertex of \\(G\\). Must the outer general position numbers satisfy\n\n\\[\n\\operatorname{gp}_o(G-x)\\le \\operatorname{gp}_o(G)+\\deg_G(x).\n\\]",
+      "title": "Tian–Dokyeesun–Klavžar Conjecture 3.4 on outer general position under vertex deletion"
+    },
+    "zh": {
+      "contribution": "Lean 目标用诱导删点和所有最短路的条件定义相关量，形式化任意有限连通简单图及其任意非割点的原不等式。",
+      "credit": "Jing Tian、Pakanun Dokyeesun 和 Sandi Klavžar 在所引 arXiv v2 论文中提出猜想 3.4。固定版本的 TrureTuring 声明给出形式化否证。",
+      "motivation": "猜想询问，删除连通简单图的一个非割点时，该顶点的度数能否控制外一般位置数的增量。",
+      "statement": "设 \\(G\\) 是任意有限连通简单图，\\(x\\) 是 \\(G\\) 的任意非割点。外一般位置数是否必满足下式？\n\n\\[\n\\operatorname{gp}_o(G-x)\\le \\operatorname{gp}_o(G)+\\deg_G(x).\n\\]",
+      "title": "Tian–Dokyeesun–Klavžar 猜想 3.4：删点后的外一般位置数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041348-8219-TianDokyeesunKlavzarOuterGeneralPositionVertexDeletion",
+  "review_scope": {
+    "boundary_cases": "The component-count convention includes the vertex of K1. Deleting it leaves the empty graph, whose outer number is zero, and the original singleton has degree zero and outer number one.",
+    "correspondence": {
+      "conclusion": "The post-deletion outer general position number is bounded above by the original outer general position number plus the degree in G.",
+      "correspondence": "OuterPosition tests every shortest path with a selected first endpoint. Path reversal gives either endpoint, the support test excludes selected internal vertices, and the supremum is the finite maximum.",
+      "definitions": "Section 1, page 2, supplies outer general position and its maximum size. Section 2, page 3, supplies the graph convention, induced deletion, distance and degree.",
+      "hypotheses": "G is finite, simple and connected. The vertex x ranges over all vertices that do not increase the number of connected components upon deletion.",
+      "reviewer": "site-review-Bp2o50OkObFgu71q02aMWhurfJgShKcUmLtk3XSzq5M",
+      "scope": "The target is the full finite Conjecture 3.4. Proposition 3.5 concerns the stronger bound for simplicial vertices, and the question following Theorem 4.2 concerns deletion of an edge.",
+      "source_statement": "Section 3.2, page 8, of arXiv:2510.01294v2 poses Conjecture 3.4 with the outer general position number of the induced deletion on the left of the upper bound."
+    },
+    "dependencies": "The target uses the frozen definitions and Mathlib graph primitives, with finite enumeration for the maximum. The cited TrureTuring result is used in the separate disproof.",
+    "domains": "Mathlib SimpleGraph on a finite vertex type represents finite simple undirected graphs. The induced graph uses the subtype of vertices unequal to x.",
+    "nonvacuity": "A connected graph consisting of a single edge gives two admissible vertices with degree one. The empty set is feasible for each outer maximum.",
+    "preparer": "site-publication-946fbccb31d9cce4501b2c964d8ea6231a963808",
+    "reviewer": "site-review-Bp2o50OkObFgu71q02aMWhurfJgShKcUmLtk3XSzq5M",
+    "source_sha256": "ad489de85852f944381776ed36f61ca8e4c1437d8b6329a893832b33d31afd64",
+    "target_digest": "a44af9ecce60d24df3b5c11455709da3e5c088d9880736463df878fbea3d049e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jing Tian",
+      "Pakanun Dokyeesun",
+      "Sandi Klavžar"
+    ],
+    "locator": "arXiv:2510.01294v2, §3.2, Conjecture 3.4, printed and PDF p. 8.",
+    "path": "README.md",
+    "prior_credit": "Tian, Dokyeesun and Klavžar posed the general inequality in Conjecture 3.4 and proved a stronger bound for simplicial vertices in Proposition 3.5. TrureTuring contributors refuted the universal conjecture with a 19-vertex connected graph and a degree-two non-cut vertex. Its outer general position number is at most five, and after deletion it is at least eight.",
+    "revision": "946fbccb31d9cce4501b2c964d8ea6231a963808",
+    "sha256": "ad489de85852f944381776ed36f61ca8e4c1437d8b6329a893832b33d31afd64"
+  },
+  "source_digest": "ad489de85852f944381776ed36f61ca8e4c1437d8b6329a893832b33d31afd64",
+  "sources": {
+    "README.md": {
+      "sha256": "ad489de85852f944381776ed36f61ca8e4c1437d8b6329a893832b33d31afd64"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.SetTheory.Cardinal.Finite\nimport Mathlib.Tactic.FinCases\n\nopen SimpleGraph\n\n/-- The induced graph on the vertices other than `x`. -/\ndef TianDokyeesunKlavzarConjecture34.vertexDelete {V : Type} (Q : SimpleGraph V) (x : V) :\n    SimpleGraph {v : V | v ≠ x} := Q.induce {v | v ≠ x}\n\n/-- Deleting `x` does not increase the number of connected components. -/\ndef TianDokyeesunKlavzarConjecture34.NonCut {V : Type} (Q : SimpleGraph V) (x : V) : Prop :=\n  Nat.card (TianDokyeesunKlavzarConjecture34.vertexDelete Q x).ConnectedComponent ≤\n    Nat.card Q.ConnectedComponent\n\n/-- Every shortest path starting in `S` avoids `S` at its internal vertices. -/\ndef TianDokyeesunKlavzarConjecture34.OuterPosition {V : Type} (Q : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ u ∈ S, ∀ v, ∀ p : Q.Walk u v, p.IsPath → p.length = Q.dist u v →\n    ∀ w ∈ S, w ≠ u → w ≠ v → w ∉ p.support\n\n/-- The maximum size of an outer general position set. -/\nnoncomputable def TianDokyeesunKlavzarConjecture34.outerNumber {V : Type} [Fintype V] [DecidableEq V]\n    (Q : SimpleGraph V) : ℕ := by\n  classical\n  exact ((Finset.univ : Finset (Finset V)).filter\n    (TianDokyeesunKlavzarConjecture34.OuterPosition Q)).sup Finset.card\n\n/-- Tian, Dokyeesun and Klavžar's Conjecture 3.4 for finite simple connected graphs. -/\nnoncomputable def wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (V : Type) [Fintype V] [DecidableEq V] (Q : SimpleGraph V),\n    Q.Connected → ∀ x : V, TianDokyeesunKlavzarConjecture34.NonCut Q x →\n      TianDokyeesunKlavzarConjecture34.outerNumber (TianDokyeesunKlavzarConjecture34.vertexDelete Q x) ≤\n        TianDokyeesunKlavzarConjecture34.outerNumber Q + Q.degree x\n",
+    "state": "preparing",
+    "target_digest": "a44af9ecce60d24df3b5c11455709da3e5c088d9880736463df878fbea3d049e"
+  },
+  "target_id": "proposition"
+}
